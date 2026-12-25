@@ -104,3 +104,5 @@ router.delete('/:id', async (req, res) => {
 });
 
 module.exports = router;
+module.exports.isRealDate = isRealDate;
+module.exports.today = today;
