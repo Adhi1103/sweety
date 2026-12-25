@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "node --watch src/server.js",
-    "setup-db": "node src/setupDb.js"
+    "setup-db": "node src/setupDb.js",
+    "seed": "node src/seed.js",
+    "test": "node --test"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
