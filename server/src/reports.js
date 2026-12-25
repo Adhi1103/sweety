@@ -36,7 +36,15 @@ router.get('/', async (req, res) => {
     [req.userId, date]
   );
 
+  // Readings from the 1st of the month, for the chart
+  const trend = await db.query(
+    `SELECT to_char(reading_date, 'YYYY-MM-DD') AS date, slot, value FROM readings
+     WHERE user_id = $1 AND reading_date BETWEEN $2 AND $3 ORDER BY reading_date`,
+    [req.userId, ranges.monthToDate.from, ranges.monthToDate.to]
+  );
+
   res.json({
+    trend: trend.rows,
     daily: { ...daily, readings: list.rows },
     monthToDate: await summary(req.userId, ranges.monthToDate),
     monthly: await summary(req.userId, ranges.monthly),

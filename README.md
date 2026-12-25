@@ -43,3 +43,4 @@ With more time
 - API and React form tests.
 - Pagination, charts and Docker.
 - Safer token storage (httpOnly cookie) and login rate limiting.
+

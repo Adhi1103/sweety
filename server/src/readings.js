@@ -78,13 +78,20 @@ async function save(req, res, id) {
   }
 }
 
+// GET /readings?page=1&limit=20
 router.get('/', async (req, res) => {
+  const page = Number(req.query.page ?? 1);
+  const limit = Number(req.query.limit ?? 20);
+  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+    return res.status(400).json({ error: 'Page must be 1 or more, and limit 1 to 100.' });
+  }
+  const count = await db.query('SELECT COUNT(*)::int AS total FROM readings WHERE user_id = $1', [req.userId]);
   const result = await db.query(
     `SELECT ${COLUMNS} FROM readings WHERE user_id = $1
-     ORDER BY reading_date DESC, id`,
-    [req.userId]
+     ORDER BY reading_date DESC, id LIMIT $2 OFFSET $3`,
+    [req.userId, limit, (page - 1) * limit]
   );
-  res.json(result.rows);
+  res.json({ page, limit, total: count.rows[0].total, readings: result.rows });
 });
 
 router.post('/', (req, res) => save(req, res));

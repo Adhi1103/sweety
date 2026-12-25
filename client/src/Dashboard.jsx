@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
+import MonthChart from './MonthChart.jsx';
 import ReadingForm from './ReadingForm.jsx';
 import { SLOTS } from './slots.js';
 
@@ -69,6 +70,8 @@ export default function Dashboard({ name, onLogout }) {
               </div>
             ))}
           </section>
+
+          <MonthChart trend={report.trend} />
 
           {Object.entries(TITLES).map(([key, title]) => {
             const r = report[key];
