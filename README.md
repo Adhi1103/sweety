@@ -30,6 +30,8 @@ In `server/`: `npm test` (validation rules and report date ranges).
 - `GET`, `POST /readings`; `PUT`, `DELETE /readings/:id` (login required)
 - `GET /reports?date=YYYY-MM-DD` (login required)
 
+Bonus done: pagination (`GET /readings?page=1&limit=20`) and a monthly line chart (Recharts).
+
 ## Screenshots
 See the `screenshots` folder.
 
@@ -41,6 +43,5 @@ Assumptions
 
 With more time
 - API and React form tests.
-- Pagination, charts and Docker.
+- Docker setup.
 - Safer token storage (httpOnly cookie) and login rate limiting.
-
